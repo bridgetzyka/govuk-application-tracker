@@ -1,0 +1,53 @@
+{#
+  Filter controls partial — included on the tracker page.
+#}
+<div class="app-tracker__filters" data-module="application-filters">
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-one-third">
+      {{ govukInput({
+        id: "search-applications",
+        name: "search-applications",
+        label: {
+          text: "Search applications",
+          classes: "govuk-label--s"
+        },
+        classes: "app-tracker__search"
+      }) }}
+    </div>
+
+    <div class="govuk-grid-column-one-third">
+      {{ govukSelect({
+        id: "filter-status",
+        name: "filter-status",
+        label: {
+          text: "Filter by status",
+          classes: "govuk-label--s"
+        },
+        items: [
+          { value: "", text: "All statuses", selected: true },
+          { value: "Submitted", text: "Submitted" },
+          { value: "In progress", text: "In progress" },
+          { value: "Action required", text: "Action required" },
+          { value: "Complete", text: "Complete" }
+        ]
+      }) }}
+    </div>
+
+    <div class="govuk-grid-column-one-third">
+      {{ govukSelect({
+        id: "sort-applications",
+        name: "sort-applications",
+        label: {
+          text: "Sort by",
+          classes: "govuk-label--s"
+        },
+        items: [
+          { value: "updated-desc", text: "Last updated (newest)", selected: true },
+          { value: "updated-asc", text: "Last updated (oldest)" },
+          { value: "service-asc", text: "Service name (A to Z)" },
+          { value: "status", text: "Status" }
+        ]
+      }) }}
+    </div>
+  </div>
+</div>

@@ -1,0 +1,143 @@
+{% extends "layouts/main.html" %}
+{% from "macros/status-tag.njk" import render as statusTag %}
+
+{% set pageName = "Your applications" %}
+
+{% block pageTitle %}
+  Your applications – {{ serviceName }} – GOV.UK
+{% endblock %}
+
+{% block content %}
+
+{% set applications = data.applications or [] %}
+{% set totalApplications = applications | length %}
+{% set inProgressCount = applications | countByStatus("In progress") %}
+{% set actionRequiredCount = applications | countByStatus("Action required") %}
+{% set completeCount = applications | countByStatus("Complete") %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-full">
+
+    <span class="govuk-caption-xl">Account</span>
+    <h1 class="govuk-heading-xl">Your applications</h1>
+
+    <p class="govuk-body-l app-tracker__lead">
+      Track the progress of your government service applications in one place.
+    </p>
+
+    {% if actionRequiredCount > 0 %}
+      {% if actionRequiredCount == 1 %}
+        {% set bannerMessage = actionRequiredCount ~ " application needs your attention." %}
+      {% else %}
+        {% set bannerMessage = actionRequiredCount ~ " applications need your attention." %}
+      {% endif %}
+      {{ govukNotificationBanner({
+        type: "important",
+        titleText: "Important",
+        html: "<p class='govuk-notification-banner__heading'>" ~ bannerMessage ~ "</p>"
+      }) }}
+    {% endif %}
+
+    <dl class="app-tracker__stats" aria-label="Application summary">
+      <div class="app-tracker__stat">
+        <dt class="app-tracker__stat-label">Total applications</dt>
+        <dd class="app-tracker__stat-value" data-stat="total">{{ totalApplications }}</dd>
+      </div>
+      <div class="app-tracker__stat">
+        <dt class="app-tracker__stat-label">In progress</dt>
+        <dd class="app-tracker__stat-value" data-stat="in-progress">{{ inProgressCount }}</dd>
+      </div>
+      <div class="app-tracker__stat">
+        <dt class="app-tracker__stat-label">Action required</dt>
+        <dd class="app-tracker__stat-value" data-stat="action-required">{{ actionRequiredCount }}</dd>
+      </div>
+      <div class="app-tracker__stat">
+        <dt class="app-tracker__stat-label">Complete</dt>
+        <dd class="app-tracker__stat-value" data-stat="complete">{{ completeCount }}</dd>
+      </div>
+    </dl>
+
+    {% include "includes/application-filters.njk" %}
+
+    <p class="govuk-body-s app-tracker__results" aria-live="polite" data-results-summary>
+      Showing <span data-visible-count>{{ totalApplications }}</span> of {{ totalApplications }} applications
+    </p>
+
+    <div class="govuk-!-margin-top-3" data-application-table-wrapper>
+      <table class="govuk-table app-tracker__table" data-application-table>
+        <caption class="govuk-table__caption govuk-table__caption--m">List of your applications</caption>
+        <thead class="govuk-table__head">
+          <tr class="govuk-table__row">
+            <th scope="col" class="govuk-table__header">Service</th>
+            <th scope="col" class="govuk-table__header">Reference</th>
+            <th scope="col" class="govuk-table__header">Status</th>
+            <th scope="col" class="govuk-table__header">Submitted</th>
+            <th scope="col" class="govuk-table__header">Last updated</th>
+            <th scope="col" class="govuk-table__header"><span class="govuk-visually-hidden">Actions</span></th>
+          </tr>
+        </thead>
+        <tbody class="govuk-table__body" data-application-rows>
+          {% for application in applications %}
+            <tr class="govuk-table__row app-tracker__row"
+                data-application-row
+                data-service="{{ application.service | lower }}"
+                data-status="{{ application.status }}"
+                data-updated="{{ application.updated }}"
+                data-search="{{ application.service | lower }} {{ application.reference | lower }} {{ application.department | lower }}">
+              <td class="govuk-table__cell">
+                <strong class="govuk-!-font-weight-bold">{{ application.service }}</strong>
+                <span class="govuk-body-s govuk-!-display-block app-tracker__department">{{ application.department }}</span>
+              </td>
+              <td class="govuk-table__cell">{{ application.reference }}</td>
+              <td class="govuk-table__cell">{{ statusTag(application.status) }}</td>
+              <td class="govuk-table__cell">{{ application.submitted | formatDate }}</td>
+              <td class="govuk-table__cell">{{ application.updated | formatDate }}</td>
+              <td class="govuk-table__cell app-tracker__actions">
+                <button type="button"
+                        class="govuk-link app-tracker__toggle"
+                        data-toggle-details
+                        aria-expanded="false"
+                        aria-controls="details-{{ loop.index }}">
+                  <span data-toggle-label>View details</span><span class="govuk-visually-hidden"> for {{ application.service }}</span>
+                </button>
+              </td>
+            </tr>
+            <tr class="govuk-table__row app-tracker__details-row" id="details-{{ loop.index }}" hidden data-details-row>
+              <td colspan="6" class="govuk-table__cell">
+                <div class="app-tracker__details-panel">
+                  <h2 class="govuk-heading-s">{{ application.service }} details</h2>
+                  <dl class="govuk-summary-list govuk-summary-list--no-border">
+                    <div class="govuk-summary-list__row">
+                      <dt class="govuk-summary-list__key">Application ID</dt>
+                      <dd class="govuk-summary-list__value">{{ application.id }}</dd>
+                    </div>
+                    <div class="govuk-summary-list__row">
+                      <dt class="govuk-summary-list__key">Department</dt>
+                      <dd class="govuk-summary-list__value">{{ application.department }}</dd>
+                    </div>
+                    <div class="govuk-summary-list__row">
+                      <dt class="govuk-summary-list__key">Status</dt>
+                      <dd class="govuk-summary-list__value">{{ statusTag(application.status) }}</dd>
+                    </div>
+                    <div class="govuk-summary-list__row">
+                      <dt class="govuk-summary-list__key">Next step</dt>
+                      <dd class="govuk-summary-list__value">{{ application.nextStep }}</dd>
+                    </div>
+                  </dl>
+                </div>
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+
+    <div class="govuk-inset-text app-tracker__empty" hidden data-empty-state>
+      <p class="govuk-body">No applications match your search or filter.</p>
+      <p class="govuk-body"><button type="button" class="govuk-link" data-reset-filters>Clear filters</button></p>
+    </div>
+
+  </div>
+</div>
+
+{% endblock %}

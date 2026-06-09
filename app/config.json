@@ -1,0 +1,10 @@
+{
+  "port": 3002,
+  "serviceName": "Track your applications",
+  "useServiceNavigation": true,
+  "plugins": {
+    "govuk-frontend": {
+      "rebrand": true
+    }
+  }
+}

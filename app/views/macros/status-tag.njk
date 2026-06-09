@@ -1,0 +1,11 @@
+{#
+  Reusable status tag macro — maps application status to GOV.UK tag colours.
+#}
+{% from "govuk/components/tag/macro.njk" import govukTag %}
+
+{% macro render(status) %}
+  {{ govukTag({
+    text: status,
+    classes: status | statusTagClass
+  }) }}
+{% endmacro %}

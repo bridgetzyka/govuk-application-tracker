@@ -1,0 +1,112 @@
+//
+// Application tracker — custom styles for the demo page
+//
+
+.app-tracker__lead {
+  max-width: 40em;
+}
+
+.app-tracker__stats {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: govuk-spacing(4);
+  margin: govuk-spacing(6) 0;
+  padding: 0;
+
+  @include govuk-media-query($from: tablet) {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.app-tracker__stat {
+  background-color: govuk-colour("light-grey");
+  border-left: 4px solid govuk-colour("blue");
+  margin: 0;
+  padding: govuk-spacing(4);
+}
+
+.app-tracker__stat-label {
+  @include govuk-font(16);
+  color: govuk-colour("dark-grey");
+  font-weight: 400;
+  margin: 0 0 govuk-spacing(2);
+}
+
+.app-tracker__stat-value {
+  @include govuk-font(36, $weight: bold);
+  margin: 0;
+}
+
+.app-tracker__stat:nth-child(2) {
+  border-left-color: govuk-colour("yellow");
+}
+
+.app-tracker__stat:nth-child(3) {
+  border-left-color: govuk-colour("red");
+}
+
+.app-tracker__stat:nth-child(4) {
+  border-left-color: govuk-colour("green");
+}
+
+.app-tracker__filters {
+  background-color: govuk-colour("white");
+  border: 1px solid govuk-colour("mid-grey");
+  margin-bottom: govuk-spacing(4);
+  padding: govuk-spacing(4) govuk-spacing(4) 0;
+}
+
+.app-tracker__results {
+  color: govuk-colour("dark-grey");
+  margin-bottom: govuk-spacing(2);
+}
+
+.app-tracker__table {
+  margin-bottom: 0;
+}
+
+.app-tracker__department {
+  color: govuk-colour("dark-grey");
+  margin-top: govuk-spacing(1);
+}
+
+.app-tracker__actions {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.app-tracker__toggle {
+  background: none;
+  border: 0;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: inherit;
+  padding: 0;
+  text-decoration: underline;
+
+  &:hover {
+    text-decoration-thickness: max(3px, 0.1875rem);
+  }
+
+  &[aria-expanded="true"] {
+    font-weight: bold;
+  }
+}
+
+.app-tracker__details-row[hidden] {
+  display: none;
+}
+
+.app-tracker__details-panel {
+  background-color: govuk-colour("light-grey");
+  margin: govuk-spacing(2) 0;
+  padding: govuk-spacing(4);
+}
+
+.app-tracker__row--hidden {
+  display: none;
+}
+
+.app-tracker__empty {
+  margin-top: govuk-spacing(4);
+}
